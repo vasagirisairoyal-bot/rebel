@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+<style>
+body{
+    margin:0;
+    font-family: Georgia, serif;
+    background: radial-gradient(circle at top,#2a2040,#0d0b1f);
+    color:#fff8f0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.book{
+    width:90%;
+    max-width:420px;
+    height:70vh;
+    background: linear-gradient(
+        135deg,
+        #ff9a9e,
+        #c77dff,
+        #845ec2
+    );
+    border-radius:22px;
+    padding:28px;
+    box-shadow:
+        0 0 35px rgba(255, 154, 158, 0.35),
+        0 0 60px rgba(199, 125, 255, 0.25),
+        inset 0 0 30px rgba(255,255,255,0.15);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    text-align:center;
+}
+
+button{
+    background: linear-gradient(135deg,#ffd27d,#ffb703);
+    border:none;
+    padding:10px 26px;
+    border-radius:26px;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:22px;
+    color:#3a2600;
+    font-weight:600;
+}
+
+input{
+    padding:10px;
+    border-radius:12px;
+    border:none;
+    width:80%;
+    text-align:center;
+    font-size:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="book" id="book"></div>
+<audio id="song" src="song.mp3"></audio>
+
+<script>
+let page = 0;
+const correctPassword = "1806"; // 🔐 change password here
+
+const pages = [
+
+/* PAGE 0 – PASSWORD */
+`
+<h2>Enter Password</h2>
+<p>(Correct password kodthene entry)</p>
+<input type="password" id="pwd"><br><br>
+<button onclick="checkPwd()">Enter</button>
+`,
+
+/* PAGE 1 */
+`
+<p style="font-size:22px;">
+Own ga cheyamanav ga chesa
+<br>
+chudu babe.<br><br>
+
+</p>
+<button onclick="next()">Next →</button>
+`,
+
+/* PAGE 2 – SONG */
+`
+<p style="font-size:24px;">Song vintava?</p>
+<button onclick="playSong()">Yes</button>
+`,
+
+/* PAGE 3 – MY LOVE */
+`
+<h3>My Love</h3>
+<p style="line-height:1.6;">
+I love the way you are ,
+i wanted to have a life full of happiness with you…<br>
+U are not one of my life,You are part of my life.<br><br>
+
+Naku ne allari istam,<br>
+nuvvu alagatam istam,<br>
+and I even love the anger, babe.<br><br>
+
+Naku thelusu nakanna ekkuva<br>
+neke nenu ante love ani.<br><br>
+
+From my side,<br>I want to make you happy<br>
+In every moment and i wanted u to get success in life.
+</p>
+<button onclick="next()">Next →</button>
+`,
+
+/* PAGE 4 – MEMORIES */
+`
+<h3>Memories</h3>
+<p style="line-height:1.6;">
+I remember the first day I saw you,<br>
+and I fell for your eyes.<br><br>
+Even now, when I look into your eyes,<br>
+I feel the same.
+I still remember the first touch,the first meet we had.<br><br>
+
+God wanted us to be together,<br>so we met again and<br>
+started our journey.<br><br>
+I also wanted to create more and more memories with you.
+You became a part of me,<br>and I’m loving it.
+</p>
+<button onclick="next()">Next →</button>
+`,
+
+/* PAGE 5 */
+`
+<p>
+I don’t crave just touch.<br>
+I crave closeness.<br><br>
+I also love the naughty side of you<br>
+and the best thing is the poses you give.
+The hotness u have will melt me down every second.
+I will be always in mood for you babe, thats my greatness.
+</p>
+<button onclick="next()">Next →</button>
+`,
+
+/* PAGE 6 – TELUGU */
+`
+<p style="font-size:20px; line-height:1.6;">
+manaki papa putaka mundhe<br>
+papa chese antha allari chesave
+I experienced mundhe papa pudthe ela vuntadho
+and thanks for that.
+</p>
+<button onclick="next()">Next →</button>
+`,
+
+/* PAGE 7 – END */
+`
+<p style="line-height:1.7;">
+This isn’t the end.<br><br>
+This is where I stop writing…<br>
+and start choosing you forever.<br><br>
+<b>— Akshaya Royal</b>
+</p>
+`
+];
+
+function render(){
+    document.getElementById("book").innerHTML = pages[page];
+}
+
+function next(){
+    if(page < pages.length-1){
+        page++;
+        render();
+    }
+}
+
+function checkPwd(){
+    const entered = document.getElementById("pwd").value;
+    if(entered === correctPassword){
+        page = 1;
+        render();
+    }else{
+        alert("Wrong password 🙂");
+    }
+}
+
+function playSong(){
+    document.getElementById("song").play();
+    page++;
+    render();
+}
+
+render();
+</script>
+
+</body>
+</html>
